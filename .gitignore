@@ -1,38 +1,65 @@
-# Python cache
+# ─────────────────────────────────────────────────
+# RoadVision — .gitignore
+# ─────────────────────────────────────────────────
 
-**pycache**/
+# ── Node.js ───────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+dist/
+build/
+
+# ── Python ────────────────────────────────────────
+__pycache__/
 *.pyc
-
-# Virtual environment
-
+*.pyo
+*.egg-info/
 venv/
+.venv/
 
-# YOLO training outputs
+# ── Environment variables (NEVER push secrets) ────
+.env
+.env.local
+.env.production
+# .env.sample is fine to push (it's a template)
 
-runs/
-
-# Model weights
-
+# ── ML model weights (too large for git) ──────────
 *.pt
 *.onnx
+*.pth
+*.h5
+*.tflite
 
-# Dataset files
+# ── YOLO training outputs ─────────────────────────
+runs/
 
-*.csv
+# ── Detection output storage ─────────────────────
+storage/
 
-# Test images and videos
+# ── Test media in ml-pipeline (large files) ───────
+ml-pipeline/*.jpg
+ml-pipeline/*.jpeg
+ml-pipeline/*.png
+ml-pipeline/*.mp4
+ml-pipeline/*.avi
+ml-pipeline/*.csv
+# Keep .py, .yaml, .pdf, .yml files in ml-pipeline
 
-*.jpg
-*.jpeg
-*.png
-*.mp4
-*.avi
+# ── Large backup archives ─────────────────────────
+*.tar.gz
+*.zip
+*.rar
 
-# VS Code settings
-
-.vscode/
-
-# OS junk
-
+# ── OS & Editor junk ─────────────────────────────
 .DS_Store
 Thumbs.db
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Logs ──────────────────────────────────────────
+logs/
+*.log
